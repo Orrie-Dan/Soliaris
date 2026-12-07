@@ -13,6 +13,8 @@ import "@fontsource/libre-baskerville/latin-400.css";
 import "@fontsource/libre-baskerville/latin-700.css";
 import "./globals.css";
 import App from "./App";
+import { initAnalytics } from "./analytics";
+import { GA_MEASUREMENT_ID } from "./siteConfig";
 
 const root = document.getElementById("root")!;
 const app = (
@@ -26,3 +28,6 @@ const app = (
 // Built pages arrive pre-rendered (scripts/prerender.mjs), so attach to that HTML; the dev server serves an empty root.
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
+
+// The consent banner is appended to <body>, outside the hydrated root.
+initAnalytics({ measurementId: GA_MEASUREMENT_ID, privacyHref: "/privacy" });

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import usePageMeta from "@/usePageMeta";
+import { trackEvent } from "@/analytics";
 import { CONTACT, FORM_ENDPOINT } from "@/siteConfig";
 
 /** Quick-pick buttons for the inquiry type; they set (and reflect) the INQUIRY TYPE select. */
@@ -71,6 +72,7 @@ export default function ContactPage() {
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      trackEvent("generate_lead", { form: "contact", inquiry_type: form.type });
       setSent(true);
       setForm((f) => ({ ...f, msg: "" }));
     } catch {

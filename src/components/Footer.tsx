@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { CONTACT } from "@/siteConfig";
+import { isValidMeasurementId, openConsentSettings } from "@/analytics";
+import { CONTACT, GA_MEASUREMENT_ID } from "@/siteConfig";
 
 /** Footer links, grouped (the header keeps the flat list). */
 const GROUPS = [
@@ -101,6 +102,15 @@ export default function Footer({ active }: { active?: string }) {
           <div className="flex items-center gap-[22px]">
             <Link to="/privacy" className="text-xs text-white/50 transition-colors hover:text-white">Privacy Policy</Link>
             <Link to="/terms" className="text-xs text-white/50 transition-colors hover:text-white">Terms of Use</Link>
+            {isValidMeasurementId(GA_MEASUREMENT_ID) && (
+              <button
+                type="button"
+                onClick={() => openConsentSettings()}
+                className="cursor-pointer border-0 bg-transparent p-0 text-xs text-white/50 transition-colors hover:text-white"
+              >
+                Cookie settings
+              </button>
+            )}
             <a
               href="#top"
               onClick={(e) => {

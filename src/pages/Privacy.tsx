@@ -1,5 +1,9 @@
 import LegalPage from "@/components/LegalPage";
-import { CONTACT } from "@/siteConfig";
+import { isValidMeasurementId } from "@/analytics";
+import { CONTACT, GA_MEASUREMENT_ID } from "@/siteConfig";
+
+/** The analytics wording applies only once a GA4 ID is configured (the consent banner exists then). */
+const ANALYTICS_ON = isValidMeasurementId(GA_MEASUREMENT_ID);
 
 const link = "text-teal underline";
 const Email = () => <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a>;
@@ -52,14 +56,41 @@ export default function PrivacyPage() {
           ),
         },
         {
-          heading: "3. Cookies and tracking",
+          heading: ANALYTICS_ON ? "3. Cookies and analytics" : "3. Cookies and tracking",
           body: (
-            <p>
-              This website does not use advertising cookies, analytics tools or tracking pixels, and
-              we do not build profiles of visitors. Our fonts are served from our own website rather
-              than a third-party font service. If we introduce analytics or cookies in the future,
-              we will update this policy and, where required, ask for your consent first.
-            </p>
+            <>
+              <p>
+                This website does not use advertising cookies or tracking pixels, and we do not build
+                profiles of visitors. Our fonts are served from our own website rather than a
+                third-party font service.
+              </p>
+              {ANALYTICS_ON ? (
+                <>
+                  <p>
+                    When you first visit, a banner asks whether you accept analytics cookies. Only if you
+                    click <strong>Accept</strong> do we use <strong>Google Analytics 4</strong> to measure how
+                    the website is used: pages viewed, how visitors arrived (for example from a search
+                    engine or another website), general location at city or country level, device and
+                    browser type, and actions such as clicking our email or phone links or sending the
+                    contact form. Google Analytics sets first-party cookies (named <code>_ga</code> and{" "}
+                    <code>_ga_&lt;id&gt;</code>) that last up to 2 years.
+                  </p>
+                  <p>
+                    We have turned off Google Signals and advertising features, and we do not use this data
+                    to identify you or to show you advertising. If you click <strong>Decline</strong>, or your
+                    browser sends a Global Privacy Control signal, Google Analytics is not loaded and no
+                    analytics cookies are set. You can change your choice at any time with the
+                    &ldquo;Cookie settings&rdquo; link at the bottom of every page; withdrawing consent
+                    stops further measurement and removes the analytics cookies.
+                  </p>
+                </>
+              ) : (
+                <p>
+                  We do not use analytics tools. If we introduce analytics or cookies in the future, we
+                  will update this policy and, where required, ask for your consent first.
+                </p>
+              )}
+            </>
           ),
         },
         {
@@ -104,9 +135,15 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Vercel</strong>, which hosts the website and keeps the technical request
-                  logs described above; and
+                  logs described above;{ANALYTICS_ON ? "" : " and"}
                 </li>
-                <li>our email provider, which stores the messages we send and receive.</li>
+                <li>our email provider, which stores the messages we send and receive{ANALYTICS_ON ? "; and" : "."}</li>
+                {ANALYTICS_ON && (
+                  <li>
+                    <strong>Google</strong> (Google Analytics), only if you accept analytics cookies, which
+                    processes usage data on our behalf as described in section 3.
+                  </li>
+                )}
               </ul>
               <p>
                 These providers act on our instructions and are not allowed to use your information
